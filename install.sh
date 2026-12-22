@@ -144,7 +144,7 @@ EOF
   mkdir -p /etc/tmpfiles.d
   cat >/etc/tmpfiles.d/omen-mute-monitor.conf <<EOF
 # Set permissions for mute_state sysfs file
-w /sys/devices/platform/omen-rgb-keyboard/rgb_zones/mute_state - - - - 0666
+z /sys/devices/platform/omen-rgb-keyboard/rgb_zones/mute_state 0666 - - -
 EOF
   # Apply immediately if file exists
   if [ -f "/sys/devices/platform/omen-rgb-keyboard/rgb_zones/mute_state" ]; then
